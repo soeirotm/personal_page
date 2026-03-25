@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiago de Moura Soeiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1c2b45;
+    --navy-mid: #2e4268;
+    --accent: #3a5f9e;
+    --accent-light: #e8eef7;
+    --text: #1a1a1a;
+    --text-mid: #4a4a4a;
+    --text-muted: #7a7a7a;
+    --border: #d8dde6;
+    --bg: #ffffff;
+    --bg-soft: #f7f8fa;
+    --serif: 'Lora', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--text);
+    background: var(--bg);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 2rem;
+  }
+  .nav-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+  }
+  .nav-name {
+    font-family: var(--serif);
+    font-size: 15px;
+    color: var(--navy);
+    letter-spacing: 0.01em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 1.8rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-mid);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  section { padding: 4rem 0; }
+  section + section { border-top: 1px solid var(--border); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 5rem 0 4rem;
+    display: flex;
+    gap: 3rem;
+    align-items: flex-start;
+  }
+  .hero-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--serif);
+    font-size: 26px;
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+  .hero-text h1 {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .hero-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .hero-meta span { display: block; }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1rem;
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 400;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--text-mid);
+    letter-spacing: 0.02em;
+  }
+  .hero-bio {
+    margin-top: 1.4rem;
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.75;
+    max-width: 580px;
+  }
+  .hero-orcid {
+    margin-top: 1rem;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .hero-orcid a { color: var(--accent); text-decoration: none; }
+  .hero-orcid a:hover { text-decoration: underline; }
+
+  /* ── SECTION HEADINGS ── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 2rem;
+  }
+
+  /* ── RESEARCH AREAS ── */
+  .areas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .area-card {
+    padding: 1.25rem 1.4rem;
+    background: var(--bg-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+  }
+  .area-card h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+  .area-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── PUBLICATIONS ── */
+  .pub-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .pub-item {
+    padding: 1.4rem 1.6rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .pub-item:hover {
+    border-color: var(--accent);
+    box-shadow: 0 2px 12px rgba(58,95,158,0.07);
+  }
+  .pub-title {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--navy);
+    font-style: italic;
+    line-height: 1.4;
+    margin-bottom: 0.4rem;
+  }
+  .pub-authors {
+    font-size: 13px;
+    color: var(--text-mid);
+    margin-bottom: 0.3rem;
+  }
+  .pub-venue {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .pub-badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 4px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .pub-doi {
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    margin-top: 0.5rem;
+    display: inline-block;
+  }
+  .pub-doi:hover { text-decoration: underline; }
+
+  /* ── TEACHING ── */
+  .teaching-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .teaching-card {
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .teaching-level {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+  .teaching-card h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+  .teaching-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* ── CONSULTING ── */
+  .consulting-box {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+  }
+  .consulting-intro {
+    font-size: 15px;
+    color: var(--text-mid);
+    margin-bottom: 1.5rem;
+    line-height: 1.75;
+  }
+  .consulting-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+  .consulting-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-mid);
+  }
+  .consulting-list li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+  .consulting-note {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    line-height: 1.6;
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .contact-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .contact-value {
+    font-size: 14px;
+    color: var(--text-mid);
+  }
+  .contact-value a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .contact-value a:hover { text-decoration: underline; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 0;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 600px) {
+    .hero { flex-direction: column; gap: 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 2.5rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-name">Tiago de Moura Soeiro</span>
+    <ul class="nav-links">
+      <li><a href="#pesquisa">Pesquisa</a></li>
+      <li><a href="#publicacoes">Publicações</a></li>
+      <li><a href="#ensino">Ensino</a></li>
+      <li><a href="#consultoria">Consultoria</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-avatar">TMS</div>
+    <div class="hero-text">
+      <h1>Tiago de Moura Soeiro</h1>
+      <div class="hero-meta">
+        <span>Professor — Universidade Federal de Alagoas (UFAL)</span>
+        <span>Doutor em Ciências Contábeis — UFPE</span>
+      </div>
+      <div class="hero-tags">
+        <span class="tag">Contabilidade Gerencial</span>
+        <span class="tag">Teoria Institucional</span>
+        <span class="tag">Multinacionais</span>
+        <span class="tag">Pesquisa Qualitativa</span>
+        <span class="tag">Mercados Emergentes</span>
+      </div>
+      <p class="hero-bio">
+        Pesquiso como práticas contábeis gerenciais se formam, se transformam e adquirem significado dentro das organizações — com ênfase em subsidiárias de multinacionais em mercados emergentes e no papel da teoria institucional para explicar esses processos. Minha abordagem metodológica é predominantemente qualitativa, com uso de estudos de caso longitudinais e análise interpretativa de dados.
+      </p>
+      <p class="hero-orcid">
+        ORCID: <a href="https://orcid.org/0000-0003-3576-2569" target="_blank">0000-0003-3576-2569</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- PESQUISA -->
+  <section id="pesquisa">
+    <p class="section-label">Linhas de investigação</p>
+    <h2 class="section-title">Pesquisa</h2>
+    <div class="areas-grid">
+      <div class="area-card">
+        <h3>Contabilidade Gerencial em Multinacionais</h3>
+        <p>Transferência e adaptação de práticas de controle gerencial entre matriz e subsidiárias, com foco em economias emergentes e América do Sul.</p>
+      </div>
+      <div class="area-card">
+        <h3>Teoria Institucional</h3>
+        <p>Aplicação das vertentes NIE, OIE e NIS para explicar processos de mudança, legitimidade e adoção de práticas contábeis nas organizações.</p>
+      </div>
+      <div class="area-card">
+        <h3>Sensemaking Organizacional</h3>
+        <p>Como atores organizacionais interpretam, negociam e internalizam novas práticas contábeis em contextos de mudança e ambiguidade.</p>
+      </div>
+      <div class="area-card">
+        <h3>Controle Gerencial em Contextos Específicos</h3>
+        <p>Sistemas de gestão de desempenho, orçamento participativo e indicadores em empresas industriais, com ênfase no setor automotivo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICAÇÕES -->
+  <section id="publicacoes">
+    <p class="section-label">Produção científica</p>
+    <h2 class="section-title">Publicações</h2>
+
+    <p style="font-size: 13px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem;">Artigos científicos</p>
+    <div class="pub-list" style="margin-bottom: 2.5rem;">
+
+      <div class="pub-item">
+        <p class="pub-title">Management Accounting Practices Transfer to Foreign Subsidiaries in Multinational Corporations: A Brazilian Case</p>
+        <p class="pub-authors">Tiago de Moura Soeiro, Cláudio de Araújo Wanderley</p>
+        <div class="pub-venue">
+          <span>Manuscrito em elaboração avançada</span>
+          <span class="pub-badge">Em preparação</span>
+        </div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 0.4rem;">Estudo longitudinal de caso de subsidiária de montadora no Brasil. Examina três fases de implementação de práticas de contabilidade gerencial à luz do sensemaking weickiano.</p>
+      </div>
+
+      <div class="pub-item">
+        <p class="pub-title">Frame Dependence e premissa da continuidade operacional: seria o julgamento dos preparadores da informação dependente da forma?</p>
+        <p class="pub-authors">Diego Silva Santos, Rodrigo Vicente dos Prazeres, Tiago de Moura Soeiro</p>
+        <div class="pub-venue">
+          <span>Enfoque, v. 43, p. 17–31</span>
+          <span class="pub-badge">2024</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <p class="pub-title">Otimismo e excesso de confiança, crise econômica e gerenciamento de resultados: evidências brasileiras</p>
+        <p class="pub-authors">Wictor Christopher dos Santos, Rodrigo dos Prazeres, Tiago de Moura Soeiro, Juliana Gonçalves Araújo</p>
+        <div class="pub-venue">
+          <span>BASE (São Leopoldo. Online), v. 21, p. 372–402</span>
+          <span class="pub-badge">2024</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <p class="pub-title">Analysis of Brazilian cultural features influences on management accounting by controllers' perspective</p>
+        <p class="pub-authors">Tiago de Moura Soeiro, João Gabriel N. Araújo, Rodrigo V. Prazeres</p>
+        <div class="pub-venue">
+          <span>Sociedade, Contabilidade e Gestão (UFRJ), v. 17, p. 77–103</span>
+          <span class="pub-badge">2023</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <p class="pub-title">Mudança em contabilidade gerencial: como, quando e por que as organizações mudam?</p>
+        <p class="pub-authors">V. L. M. Santos, Tiago de Moura Soeiro et al.</p>
+        <div class="pub-venue">
+          <span>Revista Razão Contábil &amp; Finanças, v. 14</span>
+          <span class="pub-badge">2023</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <p class="pub-title">Estratégias institucionais e mudança em contabilidade gerencial: caso Mach-5</p>
+        <p class="pub-authors">Tiago de Moura Soeiro, R. V. Prazeres, J. G. Araújo, J. G. N. Araújo</p>
+        <div class="pub-venue">
+          <span>Diversitas Journal, v. 7, p. 2788–2803</span>
+          <span class="pub-badge">2022</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <p class="pub-title">A teoria institucional na pesquisa em contabilidade: uma revisão</p>
+        <p class="pub-authors">Tiago de Moura Soeiro, Cláudio de Araújo Wanderley</p>
+        <div class="pub-venue">
+          <span>Organizações &amp; Sociedade, v. 26, n. 89, p. 291–316</span>
+          <span class="pub-badge">2019</span>
+        </div>
+        <a class="pub-doi" href="https://doi.org/10.1590/1984-9260895" target="_blank">doi.org/10.1590/1984-9260895</a>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 0.4rem;">Revisão sistemática de 135 artigos em periódicos nacionais (Qualis A1–B2) e internacionais (ABS 3–4).</p>
+      </div>
+
+      <div class="pub-item">
+        <p class="pub-title">Institutionalization of the management control mechanisms in the interorganizational relationship of a company of the electrical sector</p>
+        <p class="pub-authors">Renata Valeska do N. Barbosa, Cláudio de Araújo Wanderley, Tiago de Moura Soeiro</p>
+        <div class="pub-venue">
+          <span>Revista Universo Contábil, v. 13, p. 29–49</span>
+          <span class="pub-badge">2017</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <p class="pub-title">Institutional contradiction and board change: a case study into a Brazilian firm of information technology</p>
+        <p class="pub-authors">Tiago de Moura Soeiro, L. C. Miranda, J. G. N. Araújo</p>
+        <div class="pub-venue">
+          <span>Revista Universo Contábil, p. 162–177</span>
+          <span class="pub-badge">2016</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <p class="pub-title">Institutional contradiction and the Balanced Scorecard: a case of unsuccessful change</p>
+        <p class="pub-authors">Cláudio de Araújo Wanderley, Tiago de Moura Soeiro</p>
+        <div class="pub-venue">
+          <span>Revista Universo Contábil, p. 45–65</span>
+          <span class="pub-badge">2016</span>
+        </div>
+      </div>
+
+    </div>
+
+    <p style="font-size: 13px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem;">Livros</p>
+    <div class="pub-list" style="margin-bottom: 2.5rem;">
+
+      <div class="pub-item">
+        <p class="pub-title">Decidir no Escuro: por que clínicas odontológicas trabalham muito, faturam bem e ainda assim se tornam frágeis</p>
+        <p class="pub-authors">Tiago de Moura Soeiro, Éricca Maria Gomes Soares</p>
+        <div class="pub-venue">
+          <span>Série Método CORE, Livro 1</span>
+          <span class="pub-badge">2026</span>
+        </div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 0.4rem;">Diagnóstico dos mecanismos de fragilidade econômica em clínicas odontológicas. Examina por que faturamento crescente não produz segurança decisória e como o erro econômico se instala silenciosamente nas operações clínicas.</p>
+      </div>
+
+      <div class="pub-item">
+        <p class="pub-title">Antes do Método: por que boas decisões falham antes mesmo de serem tomadas</p>
+        <p class="pub-authors">Tiago de Moura Soeiro</p>
+        <div class="pub-venue">
+          <span>Série Método CORE, Livro 2</span>
+          <span class="pub-badge">2026</span>
+        </div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 0.4rem;">Analisa as condições cognitivas e estruturais que predispõem ao erro decisório em organizações de saúde.</p>
+      </div>
+
+      <div class="pub-item">
+        <p class="pub-title">Decidir com Critério: o Método CORE para decisões econômicas na clínica</p>
+        <p class="pub-authors">Tiago de Moura Soeiro, Éricca Maria Gomes Soares</p>
+        <div class="pub-venue">
+          <span>Série Método CORE, Livro 3</span>
+          <span class="pub-badge">2026</span>
+        </div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 0.4rem;">Apresentação sistemática do Método CORE — framework de governança econômica clínica — com ênfase nas quatro perguntas estruturantes que sustentam decisões financeiras sólidas.</p>
+      </div>
+
+      <div class="pub-item">
+        <p class="pub-title">Quando Decidir Não é Suficiente</p>
+        <p class="pub-authors">Tiago de Moura Soeiro, Éricca Maria Gomes Soares</p>
+        <div class="pub-venue">
+          <span>Série Método CORE, Livro 4</span>
+          <span class="pub-badge">2026</span>
+        </div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 0.4rem;">Aborda os limites da decisão individual sem suporte estrutural e o papel da governança econômica na conversão de intenções em resultados sustentáveis.</p>
+      </div>
+
+      <div class="pub-item">
+        <p class="pub-title">Código CORE: estatuto econômico da clínica</p>
+        <p class="pub-authors">Tiago de Moura Soeiro, Éricca Maria Gomes Soares</p>
+        <div class="pub-venue">
+          <span>Série Método CORE, Livro 5</span>
+          <span class="pub-badge">2026</span>
+        </div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 0.4rem;">Formaliza os fundamentos técnicos do Método CORE: CER, CHA, MME e PVE. Inclui protocolos invioláveis de precificação, contratação e expansão, além de sistema de governança e auditoria econômica.</p>
+      </div>
+
+      <div class="pub-item">
+        <p class="pub-title">Implantação e Adaptação de Práticas de Contabilidade Gerencial: um estudo de caso em uma empresa do setor automotivo</p>
+        <p class="pub-authors">Tiago de Moura Soeiro</p>
+        <div class="pub-venue">
+          <span>ed. 1, 286 p.</span>
+          <span class="pub-badge">2021</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <p class="pub-title">Pesquisa institucional em contabilidade: investigação em periódicos internacionais e brasileiros</p>
+        <p class="pub-authors">Tiago de Moura Soeiro</p>
+        <div class="pub-venue">
+          <span>ed. 1, 148 p.</span>
+          <span class="pub-badge">2019</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="background: var(--bg-soft); border: 1px solid var(--border); border-radius: 8px; padding: 1.4rem 1.6rem;">
+      <p style="font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;">Projeto de pesquisa aplicada</p>
+      <p style="font-size: 15px; font-weight: 500; color: var(--navy); margin-bottom: 0.4rem;">Método CORE — Governança Econômica Clínica</p>
+      <p style="font-size: 13px; color: var(--text-mid); line-height: 1.7;">
+        Framework metodológico original para análise e estruturação de decisões econômicas em clínicas de saúde. O método parte da literatura de controle gerencial e contabilidade de custos para operacionalizar conceitos como custo de capital, margem mínima estrutural e ponto de veto econômico em contextos de pequenas e médias organizações de saúde — segmento historicamente pouco estudado na pesquisa contábil brasileira. A série de cinco livros publicada em 2026 documenta o desenvolvimento conceitual e técnico do método.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- ENSINO -->
+  <section id="ensino">
+    <p class="section-label">Atividades docentes</p>
+    <h2 class="section-title">Ensino</h2>
+
+    <p style="font-size: 13px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem;">UFAL — Graduação em Ciências Contábeis</p>
+    <div class="teaching-grid" style="margin-bottom: 2rem;">
+      <div class="teaching-card">
+        <p class="teaching-level">Graduação</p>
+        <h3>Contabilidade Básica I</h3>
+        <p>Fundamentos da escrituração contábil, estrutura patrimonial e demonstrações financeiras.</p>
+      </div>
+      <div class="teaching-card">
+        <p class="teaching-level">Graduação</p>
+        <h3>Contabilidade Avançada I e II</h3>
+        <p>Consolidação de demonstrações, combinações de negócios e normas internacionais de contabilidade.</p>
+      </div>
+      <div class="teaching-card">
+        <p class="teaching-level">Graduação</p>
+        <h3>Análise de Demonstrações Contábeis II</h3>
+        <p>Indicadores avançados de desempenho econômico-financeiro e análise integrada de relatórios.</p>
+      </div>
+      <div class="teaching-card">
+        <p class="teaching-level">Graduação</p>
+        <h3>Metodologia Científica</h3>
+        <p>Epistemologia contábil, delineamento de pesquisa e métodos qualitativos e quantitativos aplicados à contabilidade.</p>
+      </div>
+    </div>
+
+    <p style="font-size: 13px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem;">CESMAC — Especialização (Professor convidado)</p>
+    <div class="teaching-grid">
+      <div class="teaching-card">
+        <p class="teaching-level">Pós-Graduação</p>
+        <h3>Controladoria</h3>
+        <p>Sistemas de controle gerencial, governança corporativa e gestão estratégica de custos.</p>
+      </div>
+      <div class="teaching-card">
+        <p class="teaching-level">Pós-Graduação</p>
+        <h3>Gestão Fiscal e Tributária</h3>
+        <p>Planejamento tributário, regimes de tributação e eficiência fiscal para organizações.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSULTORIA -->
+  <section id="consultoria">
+    <p class="section-label">Atividade esporádica</p>
+    <h2 class="section-title">Consultoria e Assessoria Técnica</h2>
+    <div class="consulting-box">
+      <p class="consulting-intro">
+        Como professor em Dedicação Exclusiva na UFAL, atuo em atividades esporádicas de natureza técnica e científica dentro da minha área de formação — conforme as hipóteses previstas na Lei nº 12.772/2012 e na Resolução nº 03/2003-CONSUNI da UFAL.
+      </p>
+      <ul class="consulting-list">
+        <li>Pareceres técnicos e laudos em contabilidade gerencial e controladoria</li>
+        <li>Participação em bancas, comitês editoriais e consultorias científicas</li>
+        <li>Palestras, minicursos e conferências na área de contabilidade e gestão</li>
+        <li>Assessoria técnica em projetos de estruturação gerencial e financeira para clínicas e pequenas empresas de saúde</li>
+        <li>Análise e diagnóstico de sistemas de controle gerencial</li>
+      </ul>
+      <p class="consulting-note">
+        As atividades esporádicas são formalizadas com autorização prévia da UFAL quando exigido, respeitando os limites de 30 horas anuais para participações em eventos e até 416 horas anuais para prestação de serviços técnico-científicos. Para solicitações, entre em contato pelo e-mail abaixo.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <p class="section-label">Como me encontrar</p>
+    <h2 class="section-title">Contato</h2>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <span class="contact-label">E-mail</span>
+        <span class="contact-value"><a href="mailto:mourasoeiro@gmail.com">mourasoeiro@gmail.com</a></span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Instituição</span>
+        <span class="contact-value">UFAL — Universidade Federal de Alagoas<br>Maceió, AL</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">ORCID</span>
+        <span class="contact-value"><a href="https://orcid.org/0000-0003-3576-2569" target="_blank">0000-0003-3576-2569</a></span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Lattes</span>
+        <span class="contact-value"><a href="https://lattes.cnpq.br/7386715847442567" target="_blank">Currículo Lattes</a></span>
+      </div>
+  
