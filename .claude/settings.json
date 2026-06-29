@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__0590deb2-7f6e-4afd-8aec-e10e44c6e1b7__create-design-from-candidate",
+      "mcp__0590deb2-7f6e-4afd-8aec-e10e44c6e1b7__generate-design",
+      "mcp__0590deb2-7f6e-4afd-8aec-e10e44c6e1b7__list-brand-kits",
+      "mcp__0590deb2-7f6e-4afd-8aec-e10e44c6e1b7__move-item-to-folder",
+      "mcp__0590deb2-7f6e-4afd-8aec-e10e44c6e1b7__copy-design",
+      "mcp__0590deb2-7f6e-4afd-8aec-e10e44c6e1b7__get-design",
+      "mcp__0590deb2-7f6e-4afd-8aec-e10e44c6e1b7__get-design-pages",
+      "mcp__0590deb2-7f6e-4afd-8aec-e10e44c6e1b7__get-design-content",
+      "mcp__0590deb2-7f6e-4afd-8aec-e10e44c6e1b7__get-design-thumbnail",
+      "mcp__0590deb2-7f6e-4afd-8aec-e10e44c6e1b7__list-folder-items",
+      "mcp__0590deb2-7f6e-4afd-8aec-e10e44c6e1b7__search-designs",
+      "mcp__0590deb2-7f6e-4afd-8aec-e10e44c6e1b7__start-editing-transaction",
+      "mcp__0590deb2-7f6e-4afd-8aec-e10e44c6e1b7__perform-editing-operations",
+      "mcp__0590deb2-7f6e-4afd-8aec-e10e44c6e1b7__commit-editing-transaction",
+      "mcp__0590deb2-7f6e-4afd-8aec-e10e44c6e1b7__cancel-editing-transaction"
+    ]
+  }
+}
